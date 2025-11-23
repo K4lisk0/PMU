@@ -1,0 +1,113 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="CalendarApp.MainPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:models="clr-namespace:CalendarApp.Models"
+    Title="Календарь">
+
+    <ContentPage.Content>
+        <VerticalStackLayout Padding="0" Spacing="0">
+
+            <DatePicker x:Name="DatePickerControl"
+            DateSelected="OnDateSelected" />
+            <!-- Список событий на выбранную дату -->
+            <CollectionView x:Name="EventsCollection"
+                            SelectionMode="Single"
+                            SelectionChanged="OnEventSelected"
+                            HeightRequest="250">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:EventItem">
+                        <SwipeView>
+                            <SwipeView.RightItems>
+                                <SwipeItems Mode="Execute">
+                                    <SwipeItem Text="Удалить"
+                                               BackgroundColor="Red"
+                                               Invoked="OnDeleteSwipeItemInvoked"/>
+                                </SwipeItems>
+                            </SwipeView.RightItems>
+
+                            <Grid Padding="8">
+                                <VerticalStackLayout>
+                                    <Label Text="{Binding Title}"
+                                           FontAttributes="Bold"
+                                           FontSize="16" 
+                                           TextColor="White"/>
+                                    <Label Text="{Binding TimeRangeDisplay}"
+                                           FontSize="12"
+                                           TextColor="White" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </SwipeView>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <!-- Форма добавления/редактирования -->
+            <Frame Padding="6"
+                   BorderColor="Black"
+                   CornerRadius="8">
+                <VerticalStackLayout Spacing="0">
+
+                    <Label Text="Событие / встреча" FontAttributes="Bold"  TextColor="Black"  />
+
+                    <Entry x:Name="TitleEntry"
+                           Placeholder="Название события"
+                           BackgroundColor="LightGray"/>
+
+                    <Editor x:Name="DescriptionEditor"
+                            Placeholder="Описание (необязательно)"
+                            AutoSize="TextChanges"
+                            HeightRequest="80" 
+                            TextColor="Black" 
+                            BackgroundColor="LightGray"/>
+                    <Entry x:Name="LocationEntry"
+                       Placeholder="Место встречи (адрес)"
+                       BackgroundColor="LightGray"
+                       TextColor="Gray"/>
+
+                    <Button Text="Открыть на карте"
+                        Clicked="OnOpenMapClicked"
+                        TextColor="White"/>
+
+                    <HorizontalStackLayout Spacing="12" VerticalOptions="Center">
+                        <Label Text="Весь день" VerticalOptions="Center" TextColor="Black"  />
+                        <Switch x:Name="AllDaySwitch"
+                                Toggled="OnAllDayToggled" 
+                                BackgroundColor="LightGray"/>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Начало" />
+                            <TimePicker x:Name="StartTimePicker" 
+                                        BackgroundColor="LightGray"/>
+                        </VerticalStackLayout>
+
+                        <VerticalStackLayout>
+                            <Label Text="Окончание" />
+                            <TimePicker x:Name="EndTimePicker"
+                            BackgroundColor="LightGray"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+
+                    <HorizontalStackLayout Spacing="12" Margin="0,8,0,0">
+                        <Button Text="Сохранить"
+                                Clicked="OnSaveClicked"
+                                HorizontalOptions="FillAndExpand" 
+                                TextColor="White" />
+                        <Button Text="Очистить"
+                                Clicked="OnClearClicked"
+                                HorizontalOptions="FillAndExpand"
+                                TextColor="White" />
+                    </HorizontalStackLayout>
+
+                    <Label x:Name="EditStatusLabel"
+                           FontSize="12"
+                           TextColor="Black"  />
+                </VerticalStackLayout>
+            </Frame>
+
+        </VerticalStackLayout>
+    </ContentPage.Content>
+</ContentPage>

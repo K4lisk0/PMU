@@ -1,0 +1,56 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<TargetFrameworks>
+				net9.0-android;net9.0-windows10.0.19041.0
+		</TargetFrameworks>
+		<UseMaui>true</UseMaui>
+		<OutputType>Exe</OutputType>
+		<SingleProject>true</SingleProject>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+
+		<ApplicationTitle>CalendarApp</ApplicationTitle>
+		<ApplicationId>com.companyname.calendarapp</ApplicationId>
+
+		<!-- То, что видит пользователь -->
+		<ApplicationDisplayVersion>1.0.0</ApplicationDisplayVersion>
+		<!-- Внутренний целочисленный versionCode -->
+		<ApplicationVersion>1</ApplicationVersion>
+
+		<RootNamespace>CalendarApp</RootNamespace>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- MAUI контролы (убирает warning MA0002) -->
+		<PackageReference Include="Microsoft.Maui.Controls" Version="9.0.82" />
+		<!-- SQLite -->
+		<PackageReference Include="Microsoft.Data.Sqlite" Version="8.0.0" />
+	</ItemGroup>
+
+	<!-- Стандартные ресурсы MAUI -->
+	<ItemGroup>
+		<!-- Иконка приложения: из шаблона MAUI -->
+		<MauiIcon Include="Resources\AppIcon\appicon.svg"
+				  ForegroundFile="Resources\AppIcon\appiconfg.svg"
+				  Color="#512BD4" />
+
+		<!-- Splash-экран -->
+		<MauiSplashScreen Include="Resources\Splash\splash.svg"
+						  Color="#512BD4"
+						  BaseSize="128,128" />
+
+		<!-- Картинки -->
+		<MauiImage Include="Resources\Images\*"
+				   BaseSize="128,128" />
+
+		<!-- Шрифты (если есть) -->
+		<MauiFont Include="Resources\Fonts\*"
+				  Alias="OpenSansRegular" />
+
+		<!-- Raw-ресурсы (как было раньше) -->
+		<MauiAsset Include="Resources\Raw\**"
+				   LogicalName="%(RecursiveDir)%(FileName)%(Extension)" />
+	</ItemGroup>
+
+</Project>
